@@ -8,6 +8,15 @@ type Props = {
   inputRef?: (el: HTMLInputElement | null) => void;
 };
 
+/** Ao tocar no valor, o cursor vai para o fim (sem selecionar o texto, que faria aparecer o menu "Pesquisar no Google"). */
+function moveCaretToEnd(e: FocusEvent<HTMLInputElement>) {
+  const input = e.target;
+  window.setTimeout(() => {
+    const end = input.value.length;
+    input.setSelectionRange(end, end);
+  }, 0);
+}
+
 /**
  * Campo de dinheiro estilo aplicativo de banco: você digita só os números e o valor
  * vai se formando da direita para a esquerda (1 → 0,01 · 10 → 0,10 · 1000 → 10,00).
@@ -30,7 +39,7 @@ export function MoneyInput({ cents, onChange, label, inputRef }: Props) {
         placeholder="0,00"
         value={cents > 0 ? plainNumber(cents) : ""}
         onChange={handleChange}
-        onFocus={(e: FocusEvent<HTMLInputElement>) => e.target.select()}
+        onFocus={moveCaretToEnd}
       />
     </span>
   );

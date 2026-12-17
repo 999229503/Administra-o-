@@ -45,7 +45,21 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
+  /* Comporta-se como app: tocar ou segurar em textos e botões não seleciona nada
+     (some o "Pesquisar no Google"). Só os campos editáveis aceitam texto. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
 }
+
+input {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img, svg { -webkit-user-drag: none; }
 
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
@@ -144,10 +158,10 @@ button:disabled { cursor: default; }
 
 .name-input, .money-input {
   width: 100%; min-width: 0; height: 40px; border: 1px solid transparent; border-radius: 10px;
-  background: transparent; padding: 0 6px; font-size: 14.5px; font-weight: 600; text-overflow: ellipsis;
+  background: transparent; padding: 0 6px; font-size: 16px; font-weight: 600; text-overflow: ellipsis;
 }
 .name-input::placeholder { color: var(--text); opacity: .62; font-weight: 600; }
-.money-input { text-align: right; font-weight: 700; padding-left: 2px; font-size: 14.5px; }
+.money-input { text-align: right; font-weight: 700; padding-left: 2px; font-size: 16px; }
 .money-input::placeholder { color: var(--muted); opacity: .55; }
 .name-input:focus, .money-input:focus, .money:focus-within { background: var(--field); border-color: var(--brand-2); outline: none; }
 .money { display: flex; align-items: center; height: 40px; border: 1px solid transparent; border-radius: 10px; padding: 0 6px 0 4px; min-width: 0; }
